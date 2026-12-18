@@ -2256,3 +2256,318 @@ console.log("MOCO navigation and Circle are ready! ♡");
     if (chosenTheme === "system") applyTheme();
   });
 })();
+
+/* =====================================================
+   MOCO — SUPABASE PLANNER INTEGRATION
+   Connects existing Planner to authenticated cloud data.
+   Keeps local storage as a backup.
+===================================================== */
+
+(() => {
+    "use strict";
+
+    const cloud = () => window.MocoCloud;
+
+    function saveLocalTasks() {
+        return saveData("moco-tasks", tasks);
+    }
+
+    function cloudTaskToLocal(row) {
+        return {
+            cloudId: row.id,
+            text: row.title || "",
+            done: row.status === "completed",
+            category: row.category || "Other",
+            priority: row.priority || "Medium",
+            deadline: row.due_date || "",
+            createdAt: row.created_at || new Date().toISOString()
+        };
+    }
+
+    function refreshDashboard() {
+        window.refreshMocoMyDay?.();
+        document.dispatchEvent(new Event("moco-tasks-updated"));
+    }
+
+    // LOAD CLOUD TASKS AFTER LOGIN
+    window.MocoRefreshTasks = async function () {
+        if (!cloud()) return;
+
+        try {
+            const localTasks = getData("moco-tasks", []);
+            const safeTasks = Array.isArray(localTasks) ? localTasks : [];
+
+            // Upload local tasks that have not been uploaded before.
+            const cloudRows = await cloud().syncTasks(safeTasks);
+
+            // Save cloud IDs onto local tasks where possible.
+            const cloudByTitle = new Map();
+
+            cloudRows.forEach(row => {
+                const key = `${row.title || ""}|${row.created_at || ""}`;
+                cloudByTitle.set(key, row);
+            });
+
+            // Build the current cloud-backed Planner list.
+            const merged = cloudRows.map(cloudTaskToLocal);
+
+            // Keep any local task that could not be matched/uploaded.
+            safeTasks.forEach(task => {
+                if (task.cloudId) return;
+
+                const exists = merged.some(item =>
+                    item.text === task.text &&
+                    item.deadline === task.deadline
+                );
+
+                if (!exists) merged.push(task);
+            });
+
+            tasks = merged;
+            saveLocalTasks();
+            renderTasks();
+            refreshDashboard();
+
+            setText("task-status", "Your Planner is synced. ♡");
+        } catch (error) {
+            console.error("MOCO task sync failed:", error);
+            setText(
+                "task-status",
+                "Cloud sync failed. Your locally saved tasks are still available."
+            );
+        }
+    };
+
+    // REPLACE TASK RENDERING WITH CLOUD-AWARE VERSION
+    renderTasks = function () {
+        const list = document.getElementById("task-list");
+        if (!list) return;
+
+        list.replaceChildren();
+
+        const visibleTasks = tasks
+            .map((task, index) => ({ task, index }))
+            .filter(({ task }) => {
+                if (activeTaskFilter === "pending") return !task.done;
+                if (activeTaskFilter === "completed") return task.done;
+                return true;
+            });
+
+        if (!visibleTasks.length) {
+            const empty = document.createElement("li");
+            empty.className = "muted-text";
+            empty.textContent = tasks.length
+                ? "Nothing in this filter yet."
+                : "No tasks yet. Start with one small step.";
+            list.appendChild(empty);
+        }
+
+        visibleTasks.forEach(({ task, index }) => {
+            const item = document.createElement("li");
+            item.className = "task-item";
+
+            if (task.done) item.classList.add("done");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = task.done;
+            checkbox.setAttribute("aria-label", `Mark ${task.text} as complete`);
+
+            checkbox.addEventListener("change", async () => {
+                task.done = checkbox.checked;
+                saveLocalTasks();
+                renderTasks();
+                refreshDashboard();
+
+                if (task.cloudId) {
+                    try {
+                        await cloud().updateTask(task.cloudId, task);
+                    } catch (error) {
+                        console.error("Could not update cloud task:", error);
+                        setText("task-status", "Saved locally; cloud update failed.");
+                    }
+                }
+            });
+
+            const details = document.createElement("div");
+            details.className = "task-details";
+
+            const title = document.createElement("strong");
+            title.textContent = task.text;
+
+            const meta = document.createElement("small");
+            const parts = [
+                task.category || "Other",
+                `${task.priority || "Medium"} priority`
+            ];
+
+            if (task.deadline) parts.push(`Due ${task.deadline}`);
+            meta.textContent = parts.join(" · ");
+
+            details.append(title, meta);
+
+            const actions = document.createElement("div");
+            actions.className = "task-actions";
+
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.textContent = "Edit";
+
+            edit.addEventListener("click", async () => {
+                const updated = window.prompt("Edit your task:", task.text);
+
+                if (updated === null) return;
+
+                if (!updated.trim()) {
+                    window.alert("A task cannot be empty.");
+                    return;
+                }
+
+                task.text = updated.trim();
+                saveLocalTasks();
+                renderTasks();
+
+                if (task.cloudId) {
+                    try {
+                        await cloud().updateTask(task.cloudId, task);
+                        setText("task-status", "Task updated. ♡");
+                    } catch (error) {
+                        console.error("Cloud task update failed:", error);
+                        setText("task-status", "Updated locally; cloud update failed.");
+                    }
+                }
+            });
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Delete";
+
+            remove.addEventListener("click", async () => {
+                if (!window.confirm("Delete this task?")) return;
+
+                const cloudId = task.cloudId;
+                tasks.splice(index, 1);
+
+                saveLocalTasks();
+                renderTasks();
+                refreshDashboard();
+
+                if (cloudId) {
+                    try {
+                        await cloud().deleteTask(cloudId);
+                    } catch (error) {
+                        console.error("Cloud task deletion failed:", error);
+                        setText("task-status", "Deleted locally; cloud deletion failed.");
+                    }
+                }
+            });
+
+            actions.append(edit, remove);
+            item.append(checkbox, details, actions);
+            list.appendChild(item);
+        });
+
+        const completed = tasks.filter(task => task.done).length;
+
+        setText(
+            "task-count",
+            tasks.length
+                ? `${completed} of ${tasks.length} tasks completed · ${tasks.length - completed} remaining`
+                : "No tasks yet. Start with one small step."
+        );
+
+        document.querySelectorAll("[data-task-filter]").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.taskFilter === activeTaskFilter
+            );
+        });
+    };
+
+    // REPLACE ADD TASK BUTTON HANDLERS
+    const oldAddButton = document.getElementById("add-task");
+
+    if (oldAddButton) {
+        const newAddButton = oldAddButton.cloneNode(true);
+        oldAddButton.replaceWith(newAddButton);
+
+        newAddButton.addEventListener("click", addCloudTask);
+    }
+
+    const oldTaskInput = document.getElementById("task-input");
+
+    if (oldTaskInput) {
+        const newTaskInput = oldTaskInput.cloneNode(true);
+        oldTaskInput.replaceWith(newTaskInput);
+
+        newTaskInput.addEventListener("keydown", event => {
+            if (event.key === "Enter") addCloudTask();
+        });
+    }
+
+    async function addCloudTask() {
+        const input = document.getElementById("task-input");
+        const text = input?.value.trim() || "";
+
+        if (!text) {
+            setText("task-status", "Write a task first.");
+            return;
+        }
+
+        const task = {
+            text,
+            done: false,
+            category: document.getElementById("task-category")?.value || "Other",
+            priority: document.getElementById("task-priority")?.value || "Medium",
+            deadline: document.getElementById("task-deadline")?.value || "",
+            createdAt: new Date().toISOString()
+        };
+
+        tasks.unshift(task);
+        saveLocalTasks();
+
+        input.value = "";
+
+        const deadline = document.getElementById("task-deadline");
+        if (deadline) deadline.value = "";
+
+        const priority = document.getElementById("task-priority");
+        if (priority) priority.value = "Medium";
+
+        activeTaskFilter = "all";
+        renderTasks();
+        refreshDashboard();
+
+        setText("task-status", "Task saved. Syncing to your account...");
+
+        try {
+            const saved = await cloud().saveTask(task);
+            task.cloudId = saved.id;
+            saveLocalTasks();
+
+            setText("task-status", "Task saved and synced to your account. ♡");
+        } catch (error) {
+            console.error("Could not save cloud task:", error);
+            setText(
+                "task-status",
+                "Task saved on this device, but cloud sync failed."
+            );
+        }
+    }
+
+    // Refresh Planner when the user returns to the tab.
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && window.MocoRefreshTasks) {
+            window.MocoRefreshTasks();
+        }
+    });
+
+    // Initial render and authenticated cloud refresh.
+    renderTasks();
+
+    if (window.mocoSupabase?.auth) {
+        window.MocoRefreshTasks();
+    }
+
+    console.log("MOCO cloud Planner integration loaded. ♡");
+})();
