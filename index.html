@@ -26,26 +26,29 @@
 
   <!-- MAIN APPLICATION -->
   <div id="app-screen" class="app-screen hidden">
-
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <a href="#home" class="brand" data-page="home" id="moco-heart" aria-label="MOCO home">MOCO <span class="brand-heart">♡</span></a>
-      <p class="sidebar-label">YOUR LITTLE WORLD</p>
+<aside class="sidebar">
+  <a href="#home" class="brand" data-page="home" id="moco-heart" aria-label="MOCO home">
+    MOCO <span class="brand-heart">♡</span>
+  </a>
 
-      <button class="nav-item active" data-page="home" type="button"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-      <button class="nav-item" data-page="mindspace" type="button"><span class="nav-icon" aria-hidden="true">🌿</span><span>Mindspace</span></button>
-      <button class="nav-item" data-page="flowboard" type="button"><span class="nav-icon" aria-hidden="true">🎨</span><span>Flowboard</span></button>
-      <button class="nav-item" data-page="planner" type="button"><span class="nav-icon" aria-hidden="true">🗓️</span><span>Planner</span></button>
-      <button class="nav-item" data-page="focus" type="button"><span class="nav-icon" aria-hidden="true">⏱️</span><span>Focus</span></button>
-      <button class="nav-item" data-page="creative" type="button"><span class="nav-icon" aria-hidden="true">✏️</span><span>Creative Space</span></button>
-      <button class="nav-item" data-page="unplug" type="button"><span class="nav-icon" aria-hidden="true">☁️</span><span>Unplug</span></button>
-      <button class="nav-item" data-page="circle" type="button"><span class="nav-icon" aria-hidden="true">💬</span><span>MOCO Circle</span></button>
+  <p class="sidebar-label">YOUR LITTLE WORLD</p>
 
-      <div class="sidebar-bottom">
-        <p>Small steps count.</p>
-        <span>Made with ♡ by MOCO</span>
-      </div>
-    </aside>
+  <button class="nav-item active" data-page="home" type="button"><span class="nav-icon">⌂</span><span>Home</span></button>
+  <button class="nav-item" data-page="mindspace" type="button"><span class="nav-icon">🌿</span><span>Mindspace</span></button>
+  <button class="nav-item" data-page="flowboard" type="button"><span class="nav-icon">🎨</span><span>Flowboard</span></button>
+  <button class="nav-item" data-page="planner" type="button"><span class="nav-icon">🗓️</span><span>Planner</span></button>
+  <button class="nav-item" data-page="focus" type="button"><span class="nav-icon">⏱️</span><span>Focus</span></button>
+  <button class="nav-item" data-page="creative" type="button"><span class="nav-icon">✏️</span><span>Creative Space</span></button>
+  <button class="nav-item" data-page="unplug" type="button"><span class="nav-icon">☁️</span><span>Unplug</span></button>
+  <button class="nav-item" data-page="circle" type="button"><span class="nav-icon">💬</span><span>MOCO Circle</span></button>
+
+  <div class="sidebar-bottom">
+    <p>Small steps count.</p>
+    <span>Made with ♡ by MOCO</span>
+    <div id="desktop-account-slot"></div>
+  </div>
+</aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -565,7 +568,8 @@
         </p>
 
         <div class="panel">
-          <h2>Share something with the Circle</h2>\n          <p class="circle-helper">A kind, low-pressure space. You can post a question, a small win, an idea or something you are figuring out.</p>
+          <h2>Share something with the Circle</h2>         
+           <p class="circle-helper">A kind, low-pressure space. You can post a question, a small win, an idea or something you are figuring out.</p>
           <form id="circle-post-form">
             <p class="circle-helper">Choose a topic so people can understand what kind of conversation you're starting.</p>
             <select id="circle-category" required>
@@ -611,26 +615,141 @@
     </main>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="bottom-nav" aria-label="Main navigation">
-      <button type="button" data-page="home">
-        <span class="bottom-icon">⌂</span><small>Home</small>
-      </button>
-      <button type="button" data-page="planner">
-        <span class="bottom-icon">🗓️</span><small>Planner</small>
-      </button>
-      <button type="button" data-page="focus">
-        <span class="bottom-icon">⏱️</span><small>Focus</small>
-      </button>
-      <button type="button" data-page="flowboard">
-        <span class="bottom-icon">🎨</span><small>Ideas</small>
-      </button>
-      <button type="button" data-page="circle">
-        <span class="bottom-icon">💬</span><small>Circle</small>
-      </button>
-    </nav>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button type="button" data-page="home">
+    <span class="bottom-icon">⌂</span>
+    <small>Home</small>
+  </button>
 
+  <button type="button" data-page="planner">
+    <span class="bottom-icon">🗓️</span>
+    <small>Planner</small>
+  </button>
+
+  <button type="button" data-page="focus">
+    <span class="bottom-icon">⏱️</span>
+    <small>Focus</small>
+  </button>
+
+  <button type="button" data-page="flowboard">
+    <span class="bottom-icon">🎨</span>
+    <small>Ideas</small>
+  </button>
+
+  <button type="button" id="mobile-more-button" aria-expanded="false">
+    <span class="bottom-icon">☰</span>
+    <small>More</small>
+  </button>
+</nav>
+
+<!-- MOBILE MORE MENU -->
+<div id="mobile-more-menu" class="mobile-more-menu hidden">
+  <div class="more-menu-heading">
+    <div>
+      <strong>Your MOCO space</strong>
+      <small>More places to explore</small>
+    </div>
+    <button type="button" id="close-more-menu" aria-label="Close menu">×</button>
   </div>
 
+  <button type="button" data-page="mindspace">🌿 <span>Mindspace</span></button>
+  <button type="button" data-page="creative">✏️ <span>Creative Space</span></button>
+  <button type="button" data-page="unplug">☁️ <span>Unplug</span></button>
+  <button type="button" data-page="circle">💬 <span>MOCO Circle</span></button>
+  <button type="button" id="mobile-appearance-open">◐ <span>Appearance settings</span></button>
+
+  <div class="more-menu-divider"></div>
+
+  <div id="mobile-account-slot"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cloud-sync.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+(() => {
+  const moreButton = document.getElementById("mobile-more-button");
+  const moreMenu = document.getElementById("mobile-more-menu");
+  const closeButton = document.getElementById("close-more-menu");
+  const mobileSlot = document.getElementById("mobile-account-slot");
+  const desktopSlot = document.getElementById("desktop-account-slot");
+  const appearanceButton = document.getElementById("mobile-appearance-open");
+
+  if (!moreButton || !moreMenu) return;
+
+  function closeMoreMenu() {
+    moreMenu.classList.add("hidden");
+    moreButton.setAttribute("aria-expanded", "false");
+  }
+
+  moreButton.addEventListener("click", () => {
+    const isOpen = !moreMenu.classList.contains("hidden");
+
+    if (isOpen) {
+      closeMoreMenu();
+    } else {
+      moreMenu.classList.remove("hidden");
+      moreButton.setAttribute("aria-expanded", "true");
+    }
+  });
+
+  closeButton?.addEventListener("click", closeMoreMenu);
+moreMenu.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
+
+    if (typeof window.showPage === "function") {
+      window.showPage(page);
+    }
+
+    closeMoreMenu();
+  });
+  
+  });
+
+  appearanceButton?.addEventListener("click", () => {
+    document.getElementById("appearance-toggle")?.click();
+    closeMoreMenu();
+  });
+
+  function placeAccountButton() {
+    const accountButton = document.getElementById("moco-account-control");
+    if (!accountButton) return;
+
+    const isMobile = window.matchMedia("(max-width: 900px)").matches;
+    const destination = isMobile ? mobileSlot : desktopSlot;
+
+    if (destination && accountButton.parentElement !== destination) {
+      destination.appendChild(accountButton);
+    }
+  }
+
+  // auth.js creates the logout control after authentication.
+  const accountObserver = new MutationObserver(placeAccountButton);
+  accountObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  window.addEventListener("resize", placeAccountButton);
+  placeAccountButton();
+
+  // Close the menu if the user taps outside it.
+  document.addEventListener("click", event => {
+    if (
+      !moreMenu.classList.contains("hidden") &&
+      !moreMenu.contains(event.target) &&
+      !moreButton.contains(event.target)
+    ) {
+      closeMoreMenu();
+    }
+  });
+})();
+</script>
+</body>
+</html>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script src="js/cloud-sync.js"></script>

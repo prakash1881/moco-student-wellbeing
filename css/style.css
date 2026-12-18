@@ -1918,3 +1918,444 @@ button, a { -webkit-tap-highlight-color:transparent; }
 #moco-account-control:hover {
     opacity: 1;
 }
+/* =========================================
+   MOCO RESPONSIVE NAVIGATION — FINAL LAYOUT
+   ========================================= */
+
+/* Desktop: keep the full sidebar and hide mobile navigation. */
+.bottom-nav {
+  display: none;
+}
+
+.mobile-more-menu {
+  display: none;
+}
+
+#desktop-account-slot {
+  margin-top: 14px;
+}
+
+/* Small, tidy logout control inside the desktop sidebar. */
+#desktop-account-slot #moco-account-control,
+#mobile-account-slot #moco-account-control {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 10px 13px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(120, 130, 115, .2) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .65) !important;
+  color: #8a625d !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+#desktop-account-slot #moco-account-control:hover,
+#mobile-account-slot #moco-account-control:hover {
+  background: #f3e7e3 !important;
+  color: #9b5f57 !important;
+}
+
+/* Make the desktop sidebar use its available height properly. */
+.sidebar {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-bottom {
+  flex-shrink: 0;
+}
+
+/* Tablet, mobile and narrow desktop windows. */
+@media (max-width: 900px) {
+  .app-screen {
+    display: block;
+    min-height: 100vh;
+  }
+
+  /* Hide the crowded horizontal sidebar navigation. */
+  .sidebar {
+    display: none !important;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 22px clamp(16px, 4vw, 35px) 115px;
+  }
+
+  /* A larger, readable bottom navigation. */
+  .bottom-nav {
+    position: fixed;
+    display: flex !important;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 5px;
+    left: 50%;
+    right: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(540px, calc(100% - 24px));
+    z-index: 1000;
+    padding: 8px 7px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(255, 254, 250, .97);
+    box-shadow: 0 8px 28px rgba(50, 60, 45, .15);
+    backdrop-filter: blur(14px);
+  }
+
+  .bottom-nav button {
+    flex: 1;
+    min-width: 0;
+    min-height: 54px;
+    padding: 6px 3px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: #68776b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s, color .2s;
+  }
+
+  .bottom-nav button .bottom-icon {
+    display: block;
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  .bottom-nav button small {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .bottom-nav button.active,
+  .bottom-nav button[aria-expanded="true"] {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  /* More menu opens above the bottom navigation. */
+  .mobile-more-menu:not(.hidden) {
+    position: fixed;
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px;
+    left: 12px;
+    right: 12px;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    width: min(540px, calc(100% - 24px));
+    max-height: min(70vh, 540px);
+    overflow-y: auto;
+    margin: 0 auto;
+    padding: 17px;
+    z-index: 999;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text-main);
+    box-shadow: 0 12px 40px rgba(30, 40, 30, .2);
+    animation: appear .2s ease;
+  }
+
+  .more-menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 3px 12px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .more-menu-heading strong,
+  .more-menu-heading small {
+    display: block;
+  }
+
+  .more-menu-heading strong {
+    font: 600 19px 'Playfair Display', serif;
+  }
+
+  .more-menu-heading small {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .more-menu-heading > button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--text-main);
+    font-size: 23px;
+  }
+
+  .mobile-more-menu > button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 47px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-main);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .mobile-more-menu > button:hover {
+    background: var(--accent-soft);
+  }
+
+  .mobile-more-menu > button span {
+    flex: 1;
+  }
+
+  .more-menu-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 8px 0;
+  }
+
+  #mobile-account-slot {
+    width: 100%;
+  }
+
+  #mobile-account-slot #moco-account-control {
+    min-height: 44px !important;
+    background: #f5ebe7 !important;
+  }
+
+  /* Keep the main content readable in narrower windows. */
+  .myday-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planner-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .creative-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wellbeing-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-theme="dark"] .bottom-nav {
+    background: rgba(28, 34, 31, .97);
+    border-color: var(--line);
+  }
+
+  :root[data-theme="dark"] .mobile-more-menu {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+
+  :root[data-theme="dark"] #mobile-account-slot #moco-account-control {
+    background: #3b302e !important;
+    color: #e7c5bd !important;
+    border-color: var(--line) !important;
+  }
+}
+
+/* Phone layout: use the available width and avoid cramped cards. */
+@media (max-width: 560px) {
+  .main-content {
+    padding: 16px 13px 112px;
+  }
+
+  .topbar {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 23px;
+  }
+
+  .topbar-left {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-tools {
+    gap: 7px;
+  }
+
+  .back-button {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .today-date {
+    font-size: 11px;
+  }
+
+  .welcome-banner {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .myday-heading {
+    padding-right: 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .myday-heading h2 {
+    font-size: 25px;
+  }
+
+  .myday-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .myday-card,
+  .panel {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .module-grid,
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .module-card {
+    min-width: 0;
+    min-height: 165px;
+    padding: 15px;
+  }
+
+  .module-card h3 {
+    font-size: 18px;
+  }
+
+  .module-card p {
+    font-size: 12px;
+  }
+
+  .module-card b {
+    font-size: 11px;
+  }
+
+  .activity-card {
+    padding: 15px;
+  }
+
+  .activity-card h3 {
+    font-size: 17px;
+  }
+
+  .activity-card p {
+    font-size: 12px;
+  }
+
+  .planner-fields {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .creative-activity-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wellbeing-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #weekly-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mood-row {
+    gap: 8px;
+  }
+
+  .mood-button {
+    min-width: 0;
+    flex: 1 1 65px;
+    padding: 12px 7px;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    min-height: 39px;
+    font-size: 12px;
+  }
+
+  .timer-panel {
+    padding: 27px 15px;
+  }
+
+  .circle-post {
+    padding: 16px;
+  }
+
+  .bottom-nav {
+    width: calc(100% - 18px);
+    bottom: max(7px, env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav button {
+    min-height: 52px;
+  }
+
+  .bottom-nav button .bottom-icon {
+    font-size: 22px;
+  }
+}
+
+/* Very small phones. */
+@media (max-width: 360px) {
+  .module-grid,
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .creative-activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-nav button small {
+    font-size: 9px;
+  }
+
+  .bottom-nav button .bottom-icon {
+    font-size: 20px;
+  }
+}
