@@ -1,15 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f3e9">
-  <meta name="description" content="MOCO — A little space to grow, create and become.">
   <title>MOCO | Your Space to Grow</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
   <!-- WELCOME SCREEN -->
@@ -19,15 +16,8 @@
       <h1>Believe <span>&amp;</span> Hope</h1>
       <h2>MOCO</h2>
       <p>A little space to grow,<br>create and become.</p>
-
-      <button id="enter-button" class="primary-button" type="button">
-        Enter MOCO →
-      </button>
-
-      <button id="skip-intro" class="intro-skip" type="button">
-        Skip intro
-      </button>
-
+      <button id="enter-button" class="primary-button" type="button">Enter MOCO →</button>
+      <button id="skip-intro" class="intro-skip" type="button">Skip intro</button>
       <small>Take your time. You're growing. ♡</small>
     </div>
   </section>
@@ -35,27 +25,26 @@
   <!-- MAIN APPLICATION -->
   <div id="app-screen" class="app-screen hidden">
 
-    <!-- SIDEBAR -->
+    <!-- DESKTOP SIDEBAR -->
     <aside class="sidebar">
-      <a href="#home" class="brand" data-page="home" id="moco-heart">
+      <a href="#home" class="brand" data-page="home" id="moco-heart" aria-label="MOCO home">
         MOCO <span class="brand-heart">♡</span>
       </a>
-
       <p class="sidebar-label">YOUR LITTLE WORLD</p>
 
-      <button class="nav-item active" data-page="home" type="button">⌂ Home</button>
-      <button class="nav-item" data-page="mindspace" type="button">🌿 Mindspace</button>
-      <button class="nav-item" data-page="flowboard" type="button">🎨 Flowboard</button>
-      <button class="nav-item" data-page="planner" type="button">🗓️ Planner</button>
-      <button class="nav-item" data-page="focus" type="button">⏱️ Focus</button>
-      <button class="nav-item" data-page="creative" type="button">✏️ Creative Space</button>
-      <button class="nav-item" data-page="unplug" type="button">☁️ Unplug</button>
-      <button class="nav-item" data-page="circle" type="button">💬 MOCO Circle</button>
+      <button class="nav-item active" data-page="home" type="button"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button class="nav-item" data-page="mindspace" type="button"><span class="nav-icon">🌿</span><span>Mindspace</span></button>
+      <button class="nav-item" data-page="flowboard" type="button"><span class="nav-icon">🎨</span><span>Flowboard</span></button>
+      <button class="nav-item" data-page="planner" type="button"><span class="nav-icon">🗓️</span><span>Planner</span></button>
+      <button class="nav-item" data-page="focus" type="button"><span class="nav-icon">⏱️</span><span>Focus</span></button>
+      <button class="nav-item" data-page="creative" type="button"><span class="nav-icon">✏️</span><span>Creative Space</span></button>
+      <button class="nav-item" data-page="unplug" type="button"><span class="nav-icon">☁️</span><span>Unplug</span></button>
+      <button class="nav-item" data-page="circle" type="button"><span class="nav-icon">💬</span><span>MOCO Circle</span></button>
 
+      <div id="desktop-account-slot"></div>
       <div class="sidebar-bottom">
         <p>Small steps count.</p>
         <span>Made with ♡ by MOCO</span>
-        <div id="desktop-account-slot"></div>
       </div>
     </aside>
 
@@ -66,36 +55,26 @@
       <header class="topbar">
         <div class="topbar-left">
           <button id="back-button" class="back-button" type="button">← Back</button>
-          <span>MOCO / <span id="current-section">Home</span></span>
+          <span class="breadcrumb">MOCO / <span id="current-section">Home</span></span>
         </div>
-
         <div class="topbar-tools">
           <span class="today-date" id="today-date"></span>
+          <button id="appearance-toggle" class="appearance-toggle" type="button" aria-expanded="false" aria-controls="appearance-panel">
+            <span>◐</span> Appearance
+          </button>
 
-          <button
-            id="appearance-toggle"
-            class="appearance-toggle"
-            type="button"
-            aria-label="Open appearance settings"
-            aria-expanded="false"
-          >◐ <span>Appearance</span></button>
-
-          <div id="appearance-panel" class="appearance-panel hidden">
+          <section id="appearance-panel" class="appearance-panel hidden" aria-label="Appearance settings">
             <div class="appearance-panel-heading">
               <strong>Make MOCO yours</strong>
-              <button id="close-appearance" type="button">×</button>
+              <button id="close-appearance" type="button" aria-label="Close appearance settings">×</button>
             </div>
-
             <p class="appearance-label">Display mode</p>
-
             <div class="appearance-mode-row">
-              <button type="button" data-theme-choice="light" class="appearance-choice">☀️ Light</button>
-              <button type="button" data-theme-choice="dark" class="appearance-choice">🌙 Dark</button>
-              <button type="button" data-theme-choice="system" class="appearance-choice">◐ System</button>
+              <button class="appearance-choice" type="button" data-theme-choice="light">☀ Light</button>
+              <button class="appearance-choice" type="button" data-theme-choice="dark">☾ Dark</button>
+              <button class="appearance-choice" type="button" data-theme-choice="system">◐ System</button>
             </div>
-
-            <p class="appearance-label">Choose your colour</p>
-
+            <p class="appearance-label">Accent colour</p>
             <div class="palette-options">
               <button type="button" data-accent-choice="sage"><span class="swatch swatch-sage"></span><small>Sage</small></button>
               <button type="button" data-accent-choice="rose"><span class="swatch swatch-rose"></span><small>Rose</small></button>
@@ -103,18 +82,15 @@
               <button type="button" data-accent-choice="lavender"><span class="swatch swatch-lavender"></span><small>Lavender</small></button>
               <button type="button" data-accent-choice="amber"><span class="swatch swatch-amber"></span><small>Amber</small></button>
             </div>
-
-            <p class="appearance-note">Your choices are saved on this device.</p>
-          </div>
+            <p class="appearance-note">Your appearance preferences are saved on this device.</p>
+          </section>
         </div>
       </header>
 
       <!-- HOME -->
       <section class="page active-page" id="page-home">
-
         <div class="welcome-banner">
           <section class="myday-section">
-
             <div class="myday-heading">
               <div>
                 <p class="eyebrow">A FRESH START</p>
@@ -128,22 +104,17 @@
               <div class="myday-card energy-card">
                 <h3>How is your energy today?</h3>
                 <p>Choose a pace that feels right.</p>
-
                 <div class="energy-options">
                   <button type="button" data-energy="low">🌱 Low</button>
                   <button type="button" data-energy="medium">🌤️ Medium</button>
                   <button type="button" data-energy="high">☀️ High</button>
                 </div>
-
                 <p id="energy-message" class="myday-message">Choose your energy level.</p>
               </div>
-
               <div class="myday-card progress-card">
                 <h3>Today's progress</h3>
                 <div class="progress-number" id="myday-progress">0%</div>
-                <div class="progress-track">
-                  <div id="myday-progress-bar"></div>
-                </div>
+                <div class="progress-track"><div id="myday-progress-bar"></div></div>
                 <p id="myday-task-count">0 of 0 tasks completed</p>
               </div>
             </div>
@@ -162,7 +133,6 @@
               <h3>🌼 A little guidance for today</h3>
               <p id="myday-suggestion">Choose your energy level to receive a suggestion.</p>
             </div>
-
           </section>
 
           <div>
@@ -170,7 +140,6 @@
             <h1>Hello, sunshine! ☀</h1>
             <p>You don't need to do everything. Just begin somewhere.</p>
           </div>
-
           <div class="banner-decoration">🌼</div>
         </div>
 
@@ -189,7 +158,6 @@
           <button class="mood-button" data-mood="Tired" type="button">😴<span>Tired</span></button>
           <button class="mood-button" data-mood="Stressed" type="button">😟<span>Stressed</span></button>
         </div>
-
         <p id="home-mood-result" class="muted-text">Your feelings are welcome here.</p>
 
         <div class="section-heading">
@@ -200,81 +168,26 @@
         </div>
 
         <div class="module-grid">
-          <button class="module-card green-card" data-page="mindspace" type="button">
-            <span>🌿</span><h3>Mindspace</h3>
-            <p>Pause, reflect and care for yourself.</p><b>Explore →</b>
-          </button>
-
-          <button class="module-card pink-card" data-page="flowboard" type="button">
-            <span>🎨</span><h3>Flowboard</h3>
-            <p>Collect ideas, dreams and goals.</p><b>Explore →</b>
-          </button>
-
-          <button class="module-card yellow-card" data-page="planner" type="button">
-            <span>🌻</span><h3>Planner</h3>
-            <p>Turn little steps into progress.</p><b>Explore →</b>
-          </button>
-
-          <button class="module-card blue-card" data-page="focus" type="button">
-            <span>⏳</span><h3>Focus</h3>
-            <p>Make time for what matters.</p><b>Explore →</b>
-          </button>
-
-          <button class="module-card purple-card" data-page="creative" type="button">
-            <span>✎</span><h3>Creative Space</h3>
-            <p>Make, imagine and express yourself.</p><b>Explore →</b>
-          </button>
-
-          <button class="module-card peach-card" data-page="unplug" type="button">
-            <span>☁️</span><h3>Unplug</h3>
-            <p>Enjoy a little life beyond the screen.</p><b>Explore →</b>
-          </button>
-
-          <button class="module-card green-card" data-page="circle" type="button">
-            <span>♡</span><h3>MOCO Circle</h3>
-            <p>Share ideas, questions and experiences.</p><b>Join the Circle →</b>
-          </button>
+          <button class="module-card green-card" data-page="mindspace" type="button"><span>🌿</span><h3>Mindspace</h3><p>Pause, reflect and care for yourself.</p><b>Explore →</b></button>
+          <button class="module-card pink-card" data-page="flowboard" type="button"><span>🎨</span><h3>Flowboard</h3><p>Collect ideas, dreams and goals.</p><b>Explore →</b></button>
+          <button class="module-card yellow-card" data-page="planner" type="button"><span>🌻</span><h3>Planner</h3><p>Turn little steps into progress.</p><b>Explore →</b></button>
+          <button class="module-card blue-card" data-page="focus" type="button"><span>⏳</span><h3>Focus</h3><p>Make time for what matters.</p><b>Explore →</b></button>
+          <button class="module-card purple-card" data-page="creative" type="button"><span>✎</span><h3>Creative Space</h3><p>Make, imagine and express yourself.</p><b>Explore →</b></button>
+          <button class="module-card peach-card" data-page="unplug" type="button"><span>☁️</span><h3>Unplug</h3><p>Slow down and reconnect with life.</p><b>Explore →</b></button>
         </div>
-
-        <div class="bottom-note">“You are allowed to grow at your own pace.” ♡</div>
       </section>
 
-      <!-- MINDS PACE -->
+      <!-- MINDSPACE -->
       <section class="page" id="page-mindspace">
-        <p class="eyebrow">PAUSE AND CHECK IN</p>
-        <h1>Your Mindspace 🌿</h1>
-        <p class="page-intro">There is no perfect score. Just notice how you feel.</p>
-
-        <div class="panel">
-          <h2>Your daily wellbeing check-in</h2>
-
-          <label for="energy-level">Energy level</label>
-          <select id="energy-level">
-            <option value="1">1 - Very low</option>
-            <option value="2">2 - Low</option>
-            <option value="3" selected>3 - Okay</option>
-            <option value="4">4 - Good</option>
-            <option value="5">5 - Very high</option>
-          </select>
-
-          <label for="stress-level">Stress level</label>
-          <select id="stress-level">
-            <option value="1">1 - Very calm</option>
-            <option value="2">2 - A little stressed</option>
-            <option value="3" selected>3 - Moderate</option>
-            <option value="4">4 - Quite stressed</option>
-            <option value="5">5 - Very stressed</option>
-          </select>
-
-          <label for="sleep-hours">Hours of sleep last night</label>
-          <input id="sleep-hours" type="number" min="0" max="24" step="0.5" value="8">
-
-          <button id="save-wellbeing" class="primary-button" type="button">Save today's check-in</button>
-          <p id="wellbeing-status" class="muted-text" aria-live="polite"></p>
+        <div class="page-intro">
+          <p class="eyebrow">A GENTLE PAUSE</p>
+          <h1>Your Mindspace 🌿</h1>
+          <p>A place to check in with yourself without judgement.</p>
         </div>
 
         <div class="panel">
-          <h2>How are you feeling today?</h2>
+          <h2>How are you feeling right now?</h2>
+          <p>There is no wrong answer. Choose what feels closest.</p>
           <div class="mood-row">
             <button class="mood-button" data-mood="Happy" type="button">😊<span>Happy</span></button>
             <button class="mood-button" data-mood="Calm" type="button">😌<span>Calm</span></button>
@@ -282,252 +195,291 @@
             <button class="mood-button" data-mood="Tired" type="button">😴<span>Tired</span></button>
             <button class="mood-button" data-mood="Stressed" type="button">😟<span>Stressed</span></button>
           </div>
-          <p id="mindspace-mood-result" class="muted-text">Your feelings are welcome here.</p>
+          <p id="mood-result" class="status-message" aria-live="polite"></p>
         </div>
 
         <div class="panel">
-          <h2>Something I'm grateful for ♡</h2>
-          <textarea id="gratitude-input" placeholder="One little thing I appreciate today..."></textarea>
-          <button id="save-gratitude" class="primary-button" type="button">Save gratitude</button>
-          <p id="gratitude-status" class="muted-text" aria-live="polite"></p>
-        </div>
+          <h2>A little check-in</h2>
+          <label for="energy-level">Energy level</label>
+          <select id="energy-level">
+            <option value="">Choose your energy</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
 
-        <div class="panel wellbeing-week-panel">
-          <div class="panel-heading-row">
-            <div><p class="eyebrow">A GENTLE LOOK BACK</p><h2>My weekly wellbeing 🌼</h2></div>
-            <span class="soft-note">Last 7 days</span>
-          </div>
-          <div id="weekly-summary">Complete your first check-in to begin your weekly summary.</div>
-          <div class="wellbeing-chart-grid">
-            <div class="wellbeing-chart-card"><h3>Energy</h3><div id="energy-chart" class="mini-chart"></div></div>
-            <div class="wellbeing-chart-card"><h3>Stress</h3><div id="stress-chart" class="mini-chart"></div></div>
-            <div class="wellbeing-chart-card"><h3>Sleep</h3><div id="sleep-chart" class="mini-chart"></div></div>
-          </div>
-        </div>
+          <label for="stress-level">Stress level</label>
+          <select id="stress-level">
+            <option value="">Choose your stress level</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
 
-        <div class="panel">
-          <h2>Recent check-ins</h2>
-          <div id="wellbeing-history">Your check-in history will appear here.</div>
-        </div>
+          <label for="sleep-hours">How many hours did you sleep?</label>
+          <input type="number" id="sleep-hours" min="0" max="24" step="0.5" placeholder="e.g. 7.5">
 
-        <div class="panel">
-          <h2>What is on your mind?</h2>
-          <textarea id="reflection-input" placeholder="Write anything. This space is yours..."></textarea>
-          <button id="save-reflection" class="primary-button" type="button">Save reflection</button>
-          <p id="reflection-status" class="muted-text" aria-live="polite"></p>
-          <div id="reflection-history"></div>
+          <label for="gratitude-input">One thing you're grateful for</label>
+          <textarea id="gratitude-input" placeholder="It can be something very small..."></textarea>
+          <button class="primary-button" id="save-wellbeing" type="button">Save my check-in</button>
+          <p id="wellbeing-status" class="status-message" aria-live="polite"></p>
         </div>
 
         <div class="panel">
-          <h2>Remember your small wins</h2>
-          <p class="muted-text">Something you did today that deserves appreciation.</p>
-          <textarea id="win-input" placeholder="Today, I'm proud of myself because..."></textarea>
-          <button id="save-win" class="primary-button" type="button">Save my little win</button>
-          <p id="win-status" class="muted-text" aria-live="polite"></p>
-          <div id="win-history"></div>
+          <h2>A note to yourself 💌</h2>
+          <textarea id="mindspace-note" placeholder="What would you like to tell yourself today?"></textarea>
+          <button class="secondary-button" id="save-mindspace-note" type="button">Save reflection</button>
+          <p id="mindspace-note-status" class="status-message"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Your wellbeing journey</h2>
+          <div id="wellbeing-history"></div>
         </div>
       </section>
 
       <!-- FLOWBOARD -->
       <section class="page" id="page-flowboard">
-        <p class="eyebrow">LET YOUR IDEAS FLOW</p>
-        <h1>Your Flowboard 🎨</h1>
-        <p class="page-intro">A place for random thoughts, big dreams and everything in between.</p>
+        <div class="page-intro">
+          <p class="eyebrow">THINK IT. COLLECT IT. GROW IT.</p>
+          <h1>Your Flowboard 🎨</h1>
+          <p>A flexible space for your goals, thoughts, dreams and little plans.</p>
+        </div>
 
         <div class="panel">
-          <h2>Add a new sticky note</h2>
+          <h2>Capture a thought 💡</h2>
+          <p>Don't worry about organising it perfectly. Just get it out of your head.</p>
+          <input id="note-title" placeholder="Give your thought a title">
           <textarea id="note-input" placeholder="An idea, a goal, a thought..."></textarea>
-          <div class="planner-fields">
-            <label for="note-category">Choose a category</label>
-            <select id="note-category">
-              <option value="Ideas">Ideas</option>
-              <option value="Goals">Goals</option>
-              <option value="Study">Study</option>
-              <option value="Career">Career</option>
-              <option value="Personal">Personal</option>
-            </select>
-          </div>
-          <button id="add-note" class="primary-button" type="button">+ Add to my board</button>
-          <p id="note-status" class="muted-text" aria-live="polite"></p>
+          <select id="note-category">
+            <option value="Idea">Idea</option>
+            <option value="Goal">Goal</option>
+            <option value="Dream">Dream</option>
+            <option value="Reminder">Reminder</option>
+            <option value="Reflection">Reflection</option>
+          </select>
+          <button class="primary-button" id="add-note" type="button">Add to my Flowboard</button>
+          <p id="note-status" class="status-message"></p>
         </div>
 
         <div class="panel">
           <h2>My ideas and notes</h2>
-          <input id="note-search" type="search" placeholder="Search your notes..." aria-label="Search your notes">
-          <div id="notes-board" class="notes-board"></div>
+          <div id="notes-container"></div>
         </div>
       </section>
 
       <!-- PLANNER -->
       <section class="page" id="page-planner">
-        <p class="eyebrow">ONE STEP AT A TIME</p>
-        <h1>Your Planner 🌻</h1>
-        <p class="page-intro">Make a realistic plan. Progress matters more than perfection.</p>
-
-        <div class="panel">
-          <h2>Add a little step</h2>
-          <input id="task-input" type="text" placeholder="Write a task or small goal...">
-
-          <div class="planner-fields">
-            <div>
-              <label for="task-category">Category</label>
-              <select id="task-category">
-                <option value="Study">Study</option>
-                <option value="Personal">Personal</option>
-                <option value="Career">Career</option>
-                <option value="Health">Health</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div>
-              <label for="task-priority">Priority</label>
-              <select id="task-priority">
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-                <option value="Low">Low</option>
-              </select>
-            </div>
-            <div>
-              <label for="task-deadline">Due date (optional)</label>
-              <input id="task-deadline" type="date">
-            </div>
-          </div>
-
-          <button id="add-task" class="primary-button" type="button">+ Add task</button>
-          <p id="task-status" class="muted-text" aria-live="polite"></p>
-        </div>
-
-        <div class="panel schedule-panel">
-          <div class="panel-heading-row">
-            <div><p class="eyebrow">SEE THE BIGGER PICTURE</p><h2>My schedule</h2></div>
-            <div class="schedule-switch" role="group" aria-label="Calendar view">
-              <button type="button" class="secondary-button active" data-calendar-view="week">Week</button>
-              <button type="button" class="secondary-button" data-calendar-view="month">Month</button>
-            </div>
-          </div>
-
-          <div class="calendar-toolbar">
-            <button type="button" id="calendar-prev" class="icon-button">←</button>
-            <strong id="calendar-label">This week</strong>
-            <button type="button" id="calendar-next" class="icon-button">→</button>
-          </div>
-
-          <div id="calendar-grid" class="calendar-grid"></div>
-          <p class="muted-text">Choose a day to see its tasks. Add a due date when creating a task.</p>
-          <div id="calendar-day-tasks" class="calendar-day-tasks"></div>
-          <div class="history-strip" id="task-history-summary"></div>
+        <div class="page-intro">
+          <p class="eyebrow">ONE STEP AT A TIME</p>
+          <h1>Your Planner 🌻</h1>
+          <p>Plan your tasks in a way that leaves room for life, too.</p>
         </div>
 
         <div class="panel">
-          <h2>My little steps</h2>
-          <div class="task-filters" aria-label="Filter tasks">
-            <button type="button" class="secondary-button active" data-task-filter="all">All</button>
-            <button type="button" class="secondary-button" data-task-filter="pending">To do</button>
-            <button type="button" class="secondary-button" data-task-filter="completed">Completed</button>
+          <h2>Add a task</h2>
+          <form id="task-form">
+            <label for="task-input">What would you like to do?</label>
+            <input id="task-input" type="text" placeholder="e.g. Review today's lecture" required>
+            <label for="task-description">Description (optional)</label>
+            <textarea id="task-description" placeholder="Add a little detail..."></textarea>
+            <div class="form-grid">
+              <div>
+                <label for="task-category">Category</label>
+                <select id="task-category">
+                  <option value="Study">Study</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Health">Health</option>
+                  <option value="Creative">Creative</option>
+                </select>
+              </div>
+              <div>
+                <label for="task-priority">Priority</label>
+                <select id="task-priority">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <label for="task-due-date">Due date</label>
+            <input id="task-due-date" type="date">
+            <button class="primary-button" type="submit">Add task</button>
+          </form>
+          <p id="task-status" class="status-message" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <div class="section-heading">
+            <h2>My tasks</h2>
+            <select id="task-filter" aria-label="Filter tasks">
+              <option value="all">All tasks</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
           </div>
-          <ul id="task-list" class="task-list"></ul>
-          <p id="task-count" class="muted-text" aria-live="polite">No tasks yet. Start with one small step.</p>
+          <div id="task-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Calendar</h2>
+          <div class="calendar-controls">
+            <button id="calendar-prev" type="button" aria-label="Previous month">←</button>
+            <h3 id="calendar-month-label"></h3>
+            <button id="calendar-next" type="button" aria-label="Next month">→</button>
+          </div>
+          <div id="calendar-container"></div>
         </div>
       </section>
 
       <!-- FOCUS -->
       <section class="page" id="page-focus">
-        <p class="eyebrow">GIVE YOURSELF SOME SPACE</p>
-        <h1>Focus Time ⏳</h1>
-        <p class="page-intro">Focus gently. Take breaks. You don't need to rush.</p>
+        <div class="page-intro">
+          <p class="eyebrow">MAKE SPACE FOR WHAT MATTERS</p>
+          <h1>Focus Room ⏱️</h1>
+          <p>Work with intention. Rest without guilt.</p>
+        </div>
 
-        <div class="panel timer-panel">
-          <p class="eyebrow">YOUR FOCUS SESSION</p>
-          <div id="timer-display" class="timer-display">25:00</div>
-          <p id="timer-message">One thing at a time.</p>
-
-          <div class="timer-settings">
-            <label>Focus minutes <input id="focus-minutes" type="number" min="1" max="180" value="25"></label>
-            <label>Break minutes <input id="break-minutes" type="number" min="1" max="60" value="5"></label>
-            <button id="apply-timer-settings" class="secondary-button" type="button">Apply</button>
+        <div class="panel focus-panel">
+          <div class="focus-mode-switch">
+            <button type="button" class="focus-mode active" data-focus-mode="focus">Focus</button>
+            <button type="button" class="focus-mode" data-focus-mode="short">Short break</button>
+            <button type="button" class="focus-mode" data-focus-mode="long">Long break</button>
           </div>
-
-          <div class="timer-mode">
-            <button type="button" class="secondary-button active" data-timer-mode="focus">Focus</button>
-            <button type="button" class="secondary-button" data-timer-mode="break">Break</button>
+          <div class="focus-timer" id="focus-timer">25:00</div>
+          <p id="focus-status">Ready when you are.</p>
+          <div class="focus-controls">
+            <button class="primary-button" id="focus-start" type="button">Start</button>
+            <button class="secondary-button" id="focus-pause" type="button">Pause</button>
+            <button class="secondary-button" id="focus-reset" type="button">Reset</button>
           </div>
-
-          <div class="timer-controls">
-            <button id="start-timer" class="primary-button" type="button">Start</button>
-            <button id="pause-timer" class="secondary-button" type="button">Pause</button>
-            <button id="reset-timer" class="secondary-button" type="button">Reset</button>
+          <div class="focus-settings">
+            <label for="focus-duration">Focus minutes</label>
+            <input type="number" id="focus-duration" min="1" max="120" value="25">
+            <label for="break-duration">Break minutes</label>
+            <input type="number" id="break-duration" min="1" max="60" value="5">
+            <button class="text-button" id="save-focus-settings" type="button">Save timer settings</button>
           </div>
+        </div>
 
-          <p class="muted-text">A simple 25-minute focus session.</p>
+        <div class="panel">
+          <h2>A gentle reminder</h2>
+          <p>You don't need perfect concentration. Returning to your task is part of focusing.</p>
         </div>
       </section>
 
       <!-- CREATIVE SPACE -->
       <section class="page" id="page-creative">
-        <p class="eyebrow">MAKE ROOM FOR IMAGINATION</p>
-        <h1>Your Creative Space ✎</h1>
-        <p class="page-intro">Not everything needs to be productive. Some things are simply worth creating.</p>
+        <div class="page-intro">
+          <p class="eyebrow">IMAGINE WITHOUT LIMITS</p>
+          <h1>Your Creative Space ✎</h1>
+          <p>A corner for curiosity, experiments, imagination and ideas that don't need to be perfect.</p>
+        </div>
 
         <div class="panel creative-prompt">
-          <span>✿ TODAY'S CREATIVE PROMPT</span>
-          <h2 id="creative-prompt-text">Write about a place where you feel completely at peace.</h2>
+          <p class="eyebrow">A LITTLE SPARK FOR TODAY</p>
+          <h2 id="creative-prompt-text">If your current mood were a colour, what would it be and why?</h2>
+          <p>There is no right answer. Follow the idea wherever it takes you.</p>
           <button id="new-prompt" class="secondary-button" type="button">Give me another idea ↻</button>
         </div>
 
-        <div class="panel creative-play-panel">
-          <p class="eyebrow">A SMALL CREATIVE DETOUR</p>
-          <h2>Try something just for fun</h2>
-
-          <div class="creative-activity-grid">
-            <button type="button" class="creative-activity" data-creative="sketch"><span>✎</span><b>One-minute sketch</b><small>Draw the first thing you notice.</small></button>
-            <button type="button" class="creative-activity" data-creative="story"><span>☁</span><b>Six-word story</b><small>Tell a tiny story in six words.</small></button>
-            <button type="button" class="creative-activity" data-creative="playlist"><span>♫</span><b>Make a mood playlist</b><small>Pick three songs for today.</small></button>
-            <button type="button" class="creative-activity" data-creative="memory"><span>📷</span><b>Memory postcard</b><small>Describe a moment you want to keep.</small></button>
-            <button type="button" class="creative-activity" data-creative="mindmap"><span>🪴</span><b>Idea garden</b><small>Grow one thought into five ideas.</small></button>
-            <button type="button" class="creative-activity" data-creative="colour"><span>🎨</span><b>Colour your day</b><small>Choose colours for how today feels.</small></button>
+        <div class="panel creative-inspiration-card creative-idea-card">
+          <p class="eyebrow">IDEA STARTERS</p>
+          <h2>Pick something and play with it 🌷</h2>
+          <p>Choose a prompt to send it straight to your journal.</p>
+          <div class="creative-idea-list">
+            <button type="button" data-creative-prompt="Invent a tiny café. What is its name, its signature drink and the story behind it?">☕ Design a tiny café</button>
+            <button type="button" data-creative-prompt="Create a character who collects forgotten sounds. What do they hear, and why do they keep them?">🎧 Create a character</button>
+            <button type="button" data-creative-prompt="Imagine a community space in your neighbourhood. What would make people feel welcome there?">🌱 Imagine a community space</button>
+            <button type="button" data-creative-prompt="If your current mood were a room, describe its colours, objects, lighting and atmosphere.">🪟 Turn a mood into a room</button>
+            <button type="button" data-creative-prompt="Think of one everyday problem students face. Invent a simple, low-cost way to make it easier.">🛠️ Solve a small problem</button>
+            <button type="button" data-creative-prompt="Make a mini photo-story using five pictures you could take around you today. Give it a title.">📸 Tell a photo-story</button>
           </div>
-
-          <p id="creative-activity-result" class="activity-instruction" aria-live="polite">Choose an activity. There is no right way to do it.</p>
         </div>
 
         <div class="panel">
-          <h2>Your creative journal</h2>
+          <p class="eyebrow">TRY A CREATIVE ACTIVITY</p>
+          <h2>Little experiments, big imagination</h2>
+          <div class="creative-activities">
+            <button type="button" class="creative-activity" data-creative="mindmap"><span>🪴</span><b>Idea garden</b><small>Grow one thought into five ideas.</small></button>
+            <button type="button" class="creative-activity" data-creative="story"><span>📖</span><b>Story spark</b><small>Build a story from one unexpected sentence.</small></button>
+            <button type="button" class="creative-activity" data-creative="sketch"><span>✏️</span><b>Sketch break</b><small>Draw something without judging it.</small></button>
+          </div>
+          <p id="creative-activity-status" class="status-message"></p>
+        </div>
+
+        <div class="panel creative-quick-prompts">
+          <p class="eyebrow">QUICK CREATIVE CHALLENGES</p>
+          <h2>Try one in five minutes</h2>
+          <div class="creative-quick-prompt-grid">
+            <button type="button" data-creative-prompt="Write a poem using these three words: window, rain and tomorrow.">A three-word poem</button>
+            <button type="button" data-creative-prompt="Sketch an imaginary plant. Give it a name and one unusual ability.">An imaginary plant</button>
+            <button type="button" data-creative-prompt="Create a new festival. What does it celebrate, and how do people take part?">Invent a festival</button>
+            <button type="button" data-creative-prompt="Describe your hometown as if it were a character in a film.">Your town as a character</button>
+            <button type="button" data-creative-prompt="Make a playlist of five songs for a journey to your future self.">A future-self playlist</button>
+            <button type="button" data-creative-prompt="Design a logo for a project that could make someone's day better. Describe its colours and meaning.">A kindness project logo</button>
+          </div>
+        </div>
+
+        <div class="panel creative-encouragement">
+          <p class="eyebrow">A NOTE TO KEEP</p>
+          <h2 id="creative-encouragement-title">You don’t have to be an expert to begin.</h2>
+          <p id="creative-encouragement-text">Curiosity is a good enough starting point. Your first attempt is allowed to be messy.</p>
+          <button id="new-encouragement" class="text-button" type="button">A little more encouragement ↻</button>
+        </div>
+
+        <div class="panel">
+          <h2>My creative journal 📝</h2>
+          <p>Write, dream, sketch ideas in words or keep a record of experiments.</p>
           <textarea id="journal-input" placeholder="Write, dream, sketch ideas in words..."></textarea>
-          <button id="save-journal" class="primary-button" type="button">Save my thoughts</button>
-          <p id="journal-status" class="muted-text" aria-live="polite"></p>
-          <div id="journal-history"></div>
+          <button class="primary-button" id="save-journal" type="button">Save my ideas</button>
+          <p id="journal-status" class="status-message"></p>
         </div>
       </section>
 
       <!-- UNPLUG -->
       <section class="page" id="page-unplug">
-        <p class="eyebrow">LIFE IS HAPPENING OUT THERE</p>
-        <h1>Time to Unplug ☁️</h1>
-        <p class="page-intro">A little reminder to step away from the screen and enjoy the world around you.</p>
+        <div class="page-intro">
+          <p class="eyebrow">STEP AWAY. COME BACK TO YOURSELF.</p>
+          <h1>Unplug ☁️</h1>
+          <p>Life is happening beyond the screen. Give yourself a moment to notice it.</p>
+        </div>
 
-        <div class="activity-grid">
-          <button type="button" class="activity-card" data-unplug="walk"><span class="activity-emoji">🌳</span><h3>Take a walk</h3><p>Go outside and notice five things around you.</p><span class="activity-open">Try this →</span></button>
-          <button type="button" class="activity-card" data-unplug="music"><span class="activity-emoji">🎵</span><h3>Listen to music</h3><p>Play a song you love without multitasking.</p><span class="activity-open">Try this →</span></button>
-          <button type="button" class="activity-card" data-unplug="read"><span class="activity-emoji">📖</span><h3>Read something</h3><p>Spend ten minutes with a book or article.</p><span class="activity-open">Try this →</span></button>
-          <button type="button" class="activity-card" data-unplug="move"><span class="activity-emoji">🏸</span><h3>Move your body</h3><p>Stretch, play or enjoy a little movement.</p><span class="activity-open">Try this →</span></button>
-          <button type="button" class="activity-card" data-unplug="rest"><span class="activity-emoji">☕</span><h3>Take a slow break</h3><p>Make a drink and enjoy a quiet moment.</p><span class="activity-open">Try this →</span></button>
-          <button type="button" class="activity-card" data-unplug="create"><span class="activity-emoji">✏️</span><h3>Create something</h3><p>Draw, write or make something just for fun.</p><span class="activity-open">Try this →</span></button>
+        <div class="panel unplug-feature">
+          <h2>Choose a small offline moment</h2>
+          <div class="unplug-activities">
+            <button type="button" data-unplug="walk">🚶 Take a mindful walk</button>
+            <button type="button" data-unplug="music">🎧 Listen to one song</button>
+            <button type="button" data-unplug="draw">🎨 Draw something nearby</button>
+            <button type="button" data-unplug="water">🌿 Water a plant</button>
+            <button type="button" data-unplug="stretch">🧘 Stretch for five minutes</button>
+            <button type="button" data-unplug="people">💌 Talk to someone you care about</button>
+          </div>
+          <p id="unplug-status" class="status-message"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Take a breath</h2>
+          <p>Relax your shoulders. Unclench your jaw. Take one slow breath in, and let it out gently.</p>
+          <button class="primary-button" id="breathing-start" type="button">Start breathing pause</button>
+          <p id="breathing-status" class="status-message"></p>
         </div>
       </section>
 
       <!-- MOCO CIRCLE -->
       <section class="page" id="page-circle">
-        <p class="eyebrow">A SPACE TO SHARE AND GROW</p>
-        <h1>MOCO Circle 🫂</h1>
-        <p class="page-intro">Share your thoughts, ask questions and learn from other students.</p>
+        <div class="page-intro">
+          <p class="eyebrow">A LITTLE COMMUNITY</p>
+          <h1>MOCO Circle 💬</h1>
+          <p>Share ideas, ask questions and celebrate the small things together.</p>
+        </div>
 
         <div class="panel">
-          <h2>Share something with the Circle</h2>
+          <h2>Start a conversation 🌼</h2>
           <p class="circle-helper">A kind, low-pressure space. You can post a question, a small win, an idea or something you are figuring out.</p>
-
           <form id="circle-post-form">
             <p class="circle-helper">Choose a topic so people can understand what kind of conversation you're starting.</p>
-
             <select id="circle-category" required>
               <option value="Ideas">💡 Ideas</option>
               <option value="Problems">🫂 Problems</option>
@@ -535,20 +487,15 @@
               <option value="Suggestions">🌱 Suggestions</option>
               <option value="Experiences">✨ Experiences</option>
             </select>
-
             <textarea id="circle-post-input" placeholder="What's on your mind? Share an idea, problem or suggestion..."></textarea>
-
             <label class="media-picker" for="circle-media-input">
               ＋ Add a photo or short video
               <span>Stored only in this browser</span>
             </label>
-
             <input id="circle-media-input" type="file" accept="image/*,video/*" multiple hidden>
             <div id="circle-media-preview" class="circle-media-preview"></div>
-
             <button class="primary-button" type="submit">Share with Circle</button>
           </form>
-
           <p id="circle-status" class="muted-text" aria-live="polite"></p>
         </div>
 
@@ -561,127 +508,150 @@
           <strong>Local prototype:</strong> posts, reactions and media are saved in this browser only. Other students cannot see them yet. Avoid uploading private or sensitive media.
         </p>
       </section>
-
     </main>
 
-    <!-- MOBILE NAVIGATION -->
+    <!-- MOBILE MORE MENU -->
+    <section id="mobile-more-menu" class="mobile-more-menu hidden" aria-label="More MOCO sections">
+      <div class="more-menu-heading">
+        <div><strong>Explore MOCO</strong><small>A little more of your world</small></div>
+        <button id="close-more-menu" type="button" aria-label="Close menu">×</button>
+      </div>
+      <button type="button" data-page="mindspace"><span>🌿</span><span>Mindspace</span><b>→</b></button>
+      <button type="button" data-page="creative"><span>✏️</span><span>Creative Space</span><b>→</b></button>
+      <button type="button" data-page="unplug"><span>☁️</span><span>Unplug</span><b>→</b></button>
+      <div class="more-menu-divider"></div>
+      <div id="mobile-account-slot"></div>
+    </section>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Main navigation">
       <button type="button" data-page="home"><span class="bottom-icon">⌂</span><small>Home</small></button>
       <button type="button" data-page="planner"><span class="bottom-icon">🗓️</span><small>Planner</small></button>
       <button type="button" data-page="focus"><span class="bottom-icon">⏱️</span><small>Focus</small></button>
       <button type="button" data-page="flowboard"><span class="bottom-icon">🎨</span><small>Ideas</small></button>
-      <button type="button" id="mobile-more-button" aria-expanded="false"><span class="bottom-icon">☰</span><small>More</small></button>
+      <button type="button" data-page="circle"><span class="bottom-icon">💬</span><small>Circle</small></button>
+      <button type="button" id="mobile-more-button" aria-controls="mobile-more-menu" aria-expanded="false">
+        <span class="bottom-icon">•••</span><small>More</small>
+      </button>
     </nav>
-
-    <!-- MOBILE MORE MENU -->
-    <div id="mobile-more-menu" class="mobile-more-menu hidden">
-      <div class="more-menu-heading">
-        <div>
-          <strong>Your MOCO space</strong>
-          <small>More places to explore</small>
-        </div>
-        <button type="button" id="close-more-menu" aria-label="Close menu">×</button>
-      </div>
-
-      <button type="button" data-page="mindspace">🌿 <span>Mindspace</span></button>
-      <button type="button" data-page="creative">✏️ <span>Creative Space</span></button>
-      <button type="button" data-page="unplug">☁️ <span>Unplug</span></button>
-      <button type="button" data-page="circle">💬 <span>MOCO Circle</span></button>
-      <button type="button" id="mobile-appearance-open">◐ <span>Appearance settings</span></button>
-
-      <div class="more-menu-divider"></div>
-      <div id="mobile-account-slot"></div>
-    </div>
-
   </div>
 
-  <!-- SUPABASE AND APPLICATION SCRIPTS: LOAD ONCE, IN THIS ORDER -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase.js"></script>
+  <!-- KEEP YOUR EXISTING APP JAVASCRIPT -->
   <script src="js/app.js"></script>
-  <script src="js/cloud-sync.js"></script>
-  <script src="js/auth.js"></script>
 
-  <!-- MOBILE MENU AND ACCOUNT PLACEMENT -->
+  <!-- CREATIVE PROMPTS AND ENCOURAGEMENT -->
   <script>
-  (() => {
-    const moreButton = document.getElementById("mobile-more-button");
-    const moreMenu = document.getElementById("mobile-more-menu");
-    const closeButton = document.getElementById("close-more-menu");
-    const mobileSlot = document.getElementById("mobile-account-slot");
-    const desktopSlot = document.getElementById("desktop-account-slot");
-    const appearanceButton = document.getElementById("mobile-appearance-open");
+    (() => {
+      const prompts = [
+        "Write about a place where you feel completely at peace.",
+        "If you could learn any skill without worrying about time, what would it be?",
+        "Describe a small moment that made you smile recently.",
+        "Imagine your ideal ordinary day. What would it look like?",
+        "Write a letter to your future self, starting with: I hope you remember...",
+        "Create a story beginning with: One morning, everything felt different...",
+        "Draw or describe something that represents who you are.",
+        "Invent a small invention that would make student life easier.",
+        "Describe a place that exists only in your imagination. What can you hear there?",
+        "If your week had a soundtrack, what would its opening song be and why?",
+        "Write a conversation between your present self and your five-years-older self.",
+        "Choose an ordinary object nearby and imagine its secret life after everyone sleeps.",
+        "Create a new tradition that brings friends or neighbours closer.",
+        "Describe a day when you decide to try something you have always been afraid to try.",
+        "Make a mind map of ten things you are curious about. Connect any two unexpected ideas.",
+        "Imagine a world where people exchange skills instead of money for one day. What happens?",
+        "Write a tiny story in exactly six words.",
+        "Design a peaceful corner for reading, thinking or simply doing nothing.",
+        "What is one local problem you would love to solve? Dream up a creative first step.",
+        "Describe your favourite memory using only colours, sounds and textures.",
+        "Invent a fictional book title and write the first three lines.",
+        "If you could send one encouraging note to every student, what would it say?",
+        "Create a character whose superpower is helping people notice good things.",
+        "Imagine your life as a garden. What would you like to plant, water or let go of?",
+        "Make a list of five things you would love to make, even if nobody ever sees them.",
+        "Take an idea you think is impossible and write three tiny ways to explore it."
+      ];
 
-    if (!moreButton || !moreMenu) return;
-
-    function closeMoreMenu() {
-      moreMenu.classList.add("hidden");
-      moreButton.setAttribute("aria-expanded", "false");
-    }
-
-    moreButton.addEventListener("click", () => {
-      const isOpen = !moreMenu.classList.contains("hidden");
-
-      if (isOpen) {
-        closeMoreMenu();
-      } else {
-        moreMenu.classList.remove("hidden");
-        moreButton.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    closeButton?.addEventListener("click", closeMoreMenu);
-
-    moreMenu.querySelectorAll("[data-page]").forEach(button => {
-      button.addEventListener("click", () => {
-        const page = button.dataset.page;
-
-        if (typeof window.showPage === "function") {
-          window.showPage(page);
-        }
-
-        closeMoreMenu();
+      let promptIndex = 0;
+      const promptText = document.getElementById("creative-prompt-text");
+      document.getElementById("new-prompt")?.addEventListener("click", () => {
+        promptIndex = (promptIndex + 1) % prompts.length;
+        if (promptText) promptText.textContent = prompts[promptIndex];
       });
-    });
 
-    appearanceButton?.addEventListener("click", () => {
-      document.getElementById("appearance-toggle")?.click();
-      closeMoreMenu();
-    });
+      document.querySelectorAll("[data-creative-prompt]").forEach(button => {
+        button.addEventListener("click", () => {
+          const journal = document.getElementById("journal-input");
+          if (journal) {
+            journal.value = button.dataset.creativePrompt || "";
+            journal.focus();
+          }
+          document.querySelectorAll("[data-creative-prompt]").forEach(item => item.classList.remove("prompt-picked"));
+          button.classList.add("prompt-picked");
+          const status = document.getElementById("journal-status");
+          if (status) status.textContent = "Your idea is ready. Make it your own. ♡";
+        });
+      });
 
-    function placeAccountButton() {
-      const accountButton = document.getElementById("moco-account-control");
-      if (!accountButton) return;
+      const encouragement = [
+        ["You don’t have to be an expert to begin.", "Curiosity is a good enough starting point. Your first attempt is allowed to be messy."],
+        ["Small ideas deserve a little room.", "A simple thought can grow when you give it attention. Start with what you have."],
+        ["There is no single right way to create.", "Experiment, change direction, make mistakes and enjoy discovering what works for you."],
+        ["Your perspective is worth expressing.", "Nobody else sees the world in exactly the same way you do. Let that difference show."],
+        ["Rest can make space for imagination.", "You do not need to force inspiration. Sometimes a walk, a song or a quiet moment is enough."],
+        ["Progress can look playful.", "Not every meaningful thing needs a score, deadline or finished result."],
+        ["Make something before you judge it.", "Give your idea a chance to exist before deciding whether it is good."]
+      ];
 
-      const isMobile = window.matchMedia("(max-width: 900px)").matches;
-      const destination = isMobile ? mobileSlot : desktopSlot;
-
-      if (destination && accountButton.parentElement !== destination) {
-        destination.appendChild(accountButton);
-      }
-    }
-
-    const accountObserver = new MutationObserver(placeAccountButton);
-
-    accountObserver.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    window.addEventListener("resize", placeAccountButton);
-    placeAccountButton();
-
-    document.addEventListener("click", event => {
-      if (
-        !moreMenu.classList.contains("hidden") &&
-        !moreMenu.contains(event.target) &&
-        !moreButton.contains(event.target)
-      ) {
-        closeMoreMenu();
-      }
-    });
-  })();
+      let encouragementIndex = 0;
+      document.getElementById("new-encouragement")?.addEventListener("click", () => {
+        encouragementIndex = (encouragementIndex + 1) % encouragement.length;
+        const [heading, body] = encouragement[encouragementIndex];
+        document.getElementById("creative-encouragement-title").textContent = heading;
+        document.getElementById("creative-encouragement-text").textContent = body;
+      });
+    })();
   </script>
 
+  <!-- MOBILE MENU AND HEART INTERACTION -->
+  <script>
+    (() => {
+      const heart = document.querySelector("#moco-heart .brand-heart");
+      const resetHeart = () => heart?.classList.remove("heart-loved");
+
+      document.addEventListener("click", event => {
+        const pageControl = event.target.closest("[data-page]");
+        if (pageControl && !pageControl.closest("#moco-heart")) resetHeart();
+        if (event.target.closest("#back-button")) resetHeart();
+      }, true);
+
+      window.addEventListener("popstate", resetHeart);
+
+      const moreButton = document.getElementById("mobile-more-button");
+      const moreMenu = document.getElementById("mobile-more-menu");
+      const closeMore = document.getElementById("close-more-menu");
+
+      const setMoreOpen = open => {
+        if (!moreButton || !moreMenu) return;
+        moreMenu.classList.toggle("hidden", !open);
+        moreButton.setAttribute("aria-expanded", String(open));
+      };
+
+      moreButton?.addEventListener("click", () => {
+        setMoreOpen(moreMenu?.classList.contains("hidden"));
+      });
+
+      closeMore?.addEventListener("click", () => setMoreOpen(false));
+
+      moreMenu?.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => setMoreOpen(false));
+      });
+
+      document.addEventListener("click", event => {
+        if (moreMenu && !moreMenu.contains(event.target) && !moreButton?.contains(event.target)) {
+          setMoreOpen(false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
